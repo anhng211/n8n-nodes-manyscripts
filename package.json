@@ -1,0 +1,56 @@
+{
+  "name": "n8n-nodes-manyscripts",
+  "version": "0.1.0",
+  "description": "n8n node for ManyScripts: extract transcripts from TikTok, YouTube, Instagram, LinkedIn, X and Facebook videos.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "transcript",
+    "tiktok",
+    "youtube",
+    "instagram",
+    "manyscripts"
+  ],
+  "license": "MIT",
+  "homepage": "https://www.manyscripts.com",
+  "author": {
+    "name": "ManyScripts",
+    "email": "hello@manyscripts.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anhng211/n8n-nodes-manyscripts.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "lint": "eslint nodes credentials package.json",
+    "test": "tsc --noEmit && node --test test/*.test.js",
+    "prepublishOnly": "pnpm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ManyScriptsApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ManyScripts/ManyScripts.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "gulp": "^5.0.0",
+    "n8n-workflow": "*",
+    "typescript": "^5.5.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
