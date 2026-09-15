@@ -25,7 +25,7 @@ export class ManyScripts implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: 'Extract transcripts from TikTok, YouTube, Instagram, LinkedIn, X and Facebook videos',
+		description: 'Extract transcripts from TikTok, YouTube, Instagram, X and Facebook videos',
 		defaults: {
 			name: 'ManyScripts',
 		},
@@ -61,7 +61,7 @@ export class ManyScripts implements INodeType {
 				required: true,
 				placeholder: 'https://www.tiktok.com/@user/video/123456789',
 				description:
-					'Full URL of the video. Shortened links (lnkd.in, t.co) are rejected, so resolve them first.',
+					'Full URL of the video. Shortened links (t.co) are rejected, so resolve them first.',
 				displayOptions: {
 					show: { operation: ['extractTranscript'] },
 				},

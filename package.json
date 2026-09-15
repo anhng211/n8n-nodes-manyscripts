@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-manyscripts",
   "version": "0.1.0",
-  "description": "n8n node for ManyScripts: extract transcripts from TikTok, YouTube, Instagram, LinkedIn, X and Facebook videos.",
+  "description": "n8n node for ManyScripts: extract transcripts from TikTok, YouTube, Instagram, X and Facebook videos.",
   "keywords": [
     "n8n-community-node-package",
     "n8n",

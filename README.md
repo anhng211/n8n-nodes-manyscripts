@@ -2,7 +2,7 @@
 
 An [n8n](https://n8n.io) community node for [ManyScripts](https://www.manyscripts.com). It turns a social video URL into its spoken transcript plus the video's metadata.
 
-Supported: TikTok, YouTube (including Shorts), Instagram Reels, LinkedIn, X/Twitter, Facebook.
+Supported: TikTok, YouTube (including Shorts), Instagram Reels, X/Twitter, Facebook.
 
 [Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Output](#output) · [Timeouts](#timeouts-read-this-before-you-build-a-loop) · [Errors](#errors)
 
@@ -37,10 +37,9 @@ The API is a Pro feature. A free-plan key is a real key, so it authenticates, bu
 
 | Field | Required | Notes |
 |---|---|---|
-| Video URL | yes | The full video URL. Shortened links (`lnkd.in`, `t.co`) are rejected, so resolve them first. |
+| Video URL | yes | The full video URL. Shortened links (`t.co`) are rejected, so resolve them first. |
 | Timeout | no | Seconds to wait for one extraction. Defaults to 180. |
 
-LinkedIn videos are only visible to signed-in viewers, so they need a LinkedIn account connected in ManyScripts Settings. Without it the API returns a 400 that says so.
 
 ## Output
 
