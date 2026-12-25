@@ -25,7 +25,7 @@ export class ManyScripts implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: 'Extract transcripts from TikTok, YouTube, Instagram, X and Facebook videos',
+		description: 'Extract transcripts from TikTok, YouTube, Instagram, X, Facebook, Xiaohongshu (RedNote), Bluesky and LinkedIn videos, and the text of Threads posts',
 		defaults: {
 			name: 'ManyScripts',
 		},

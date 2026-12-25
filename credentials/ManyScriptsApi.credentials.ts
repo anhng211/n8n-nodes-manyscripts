@@ -21,7 +21,7 @@ export class ManyScriptsApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Your ManyScripts API key, which starts with msk_. Generate one in Dashboard, under Connect & Integrations. The API is a Pro feature.',
+				'Your ManyScripts API key, which starts with msk_. Generate one in Dashboard, under API. The API needs an API plan or a credit top-up, which Pro and Studio do not include.',
 		},
 	];
 
@@ -44,7 +44,7 @@ export class ManyScriptsApi implements ICredentialType {
 		},
 		rules: [
 			{
-				// A free-plan key is genuine but cannot call /transcript, so accepting
+				// A key without an API plan is genuine but cannot call /transcript, so accepting
 				// it here would move the failure to the first real run, where it looks
 				// like a broken workflow rather than a plan problem.
 				type: 'responseSuccessBody',
@@ -52,7 +52,7 @@ export class ManyScriptsApi implements ICredentialType {
 					key: 'apiAccess',
 					value: false,
 					message:
-						'This key is valid but the account is not on Pro. The ManyScripts API needs a Pro subscription.',
+						'This key is valid but the account has no API plan. The ManyScripts API needs an API plan or a credit top-up; Pro and Studio do not include it.',
 				},
 			},
 		],

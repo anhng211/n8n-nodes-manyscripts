@@ -2,7 +2,7 @@
 
 An [n8n](https://n8n.io) community node for [ManyScripts](https://www.manyscripts.com). It turns a social video URL into its spoken transcript plus the video's metadata.
 
-Supported: TikTok, YouTube (including Shorts), Instagram Reels, X/Twitter, Facebook.
+Supported: TikTok, YouTube (including Shorts), Instagram Reels, X/Twitter, Facebook, Xiaohongshu (RedNote), Bluesky, LinkedIn (beta) and Threads.
 
 [Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Output](#output) · [Timeouts](#timeouts-read-this-before-you-build-a-loop) · [Errors](#errors)
 
@@ -27,9 +27,9 @@ Restart n8n afterwards.
 
 ## Credentials
 
-You need a ManyScripts API key. Generate one at **Dashboard → Connect & Integrations**. Keys start with `msk_`.
+You need a ManyScripts API key. Generate one at **Dashboard → API**. Keys start with `msk_`.
 
-The API is a Pro feature. A free-plan key is a real key, so it authenticates, but every extraction returns 403. This node's credential test catches that when you save the credential rather than on your first run.
+The API needs its own [API plan](https://www.manyscripts.com/developers#api-plans) or a credit top-up. The Pro and Studio website plans do not include it. A key without API access is a real key, so it authenticates, but every extraction returns 403. This node's credential test catches that when you save the credential rather than on your first run.
 
 ## Operations
 
@@ -78,7 +78,7 @@ Two consequences for workflow design:
 - **Do not run a large batch in one execution** without raising n8n's own execution timeout. Two hundred videos at a 7 second median is over 20 minutes.
 - **Turn on "Continue On Fail"** if you are processing a list. One private video should not discard the 199 transcripts that already succeeded. This node honours that setting and emits `{ "error": "..." }` for the failed item, keeping the item pairing intact.
 
-Results are cached for 24 hours per URL, so re-running a workflow over the same links is fast and does not consume extra quota.
+Results are cached for 24 hours per URL, so re-running a workflow over the same links is fast. Each run still uses API credits: a repeat costs the same as the first call. A failed call costs nothing.
 
 ## Errors
 
@@ -86,7 +86,8 @@ Results are cached for 24 hours per URL, so re-running a workflow over the same 
 |---|---|
 | 400 | Unsupported URL, a shortened link, or no speech found in the video |
 | 401 | The API key is missing or invalid |
-| 403 | The key is valid but the account is not on Pro |
+| 402 | Not enough API credits for this call |
+| 403 | The key is valid but the account has no API plan |
 | 429 | Rate limited, 60 requests per minute |
 | 500 | Extraction failed |
 
